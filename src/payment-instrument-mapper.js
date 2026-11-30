@@ -2,5 +2,6 @@ import {mapBillingAddress} from './billing-address-mapper.js';
 
 export function toEnrichedInstrument(paymentMethod) {
   const billingAddress = mapBillingAddress(paymentMethod.billingAddress);
-  return {instrumentType: paymentMethod.instrumentType, network: paymentMethod.network, lastFour: paymentMethod.lastFour, billingCountry: billingAddress.countryCode.toUpperCase()};
+  const lastFour = String(Number(paymentMethod.lastFour));
+  return {instrumentType: paymentMethod.instrumentType, network: paymentMethod.network, lastFour, billingCountry: billingAddress.countryCode.toUpperCase()};
 }
